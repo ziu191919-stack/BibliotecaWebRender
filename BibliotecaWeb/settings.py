@@ -11,20 +11,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SEGURIDAD
 # --------------------------------------------------
 SECRET_KEY = 'django-insecure-biblioteca-web-render'
+DEBUG = True
 
-DEBUG = False
+ALLOWED_HOSTS = ['*']
 
-ALLOWED_HOSTS = [
-    'bibliotecawebrender.onrender.com',
-    '.onrender.com',
-    'localhost',
-    '127.0.0.1',
-]
+CSRF_TRUSTED_ORIGINS = []
 
-CSRF_TRUSTED_ORIGINS = [
-    'https://bibliotecawebrender.onrender.com',
-    'https://*.onrender.com',
-]
+SECURE_SSL_REDIRECT = False
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
 
 # --------------------------------------------------
 # APLICACIONES
