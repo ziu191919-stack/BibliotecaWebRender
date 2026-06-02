@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio — BibliotecaWeb{% endblock %}
+
+{% block content %}
+<!-- ─── Hero ─────────────────────────────────────────── -->
+<div class="row align-items-center mb-5">
+  <div class="col-lg-7">
+    <h1 class="display-5 fw-bold" style="font-family:'Playfair Display',serif; color:#1a1f36;">
+      Bienvenido a <span style="color:#2d3561;">Biblioteca</span><span style="color:#e8a838;">Web</span>
+    </h1>
+    <p class="lead text-muted mt-3">
+      Tu sistema de gestión de libros: agrega, edita, busca y elimina registros
+      de forma rápida y sencilla.
+    </p>
+    <div class="d-flex gap-3 mt-4 flex-wrap">
+      <a href="{% url 'lista_libros' %}" class="btn btn-primary btn-lg px-4">
+        <i class="bi bi-collection me-2"></i>Ver catálogo
+      </a>
+      <a href="{% url 'agregar_libro' %}" class="btn btn-outline-secondary btn-lg px-4">
+        <i class="bi bi-plus-circle me-2"></i>Agregar libro
+      </a>
+    </div>
+  </div>
+
+  <div class="col-lg-5 text-center mt-4 mt-lg-0">
+    <!-- Ilustración SVG de libros -->
+    <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" style="max-width:300px;">
+      <!-- Libro grande izquierdo -->
+      <rect x="30" y="80" width="80" height="140" rx="6" fill="#2d3561"/>
+      <rect x="38" y="90" width="64" height="120" rx="4" fill="#3d4a80"/>
+      <line x1="55" y1="110" x2="90" y2="110" stroke="#e8a838" stroke-width="3" stroke-linecap="round"/>
+      <line x1="55" y1="125" x2="85" y2="125" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="55" y1="138" x2="88" y2="138" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="55" y1="151" x2="80" y2="151" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Libro mediano centro -->
+      <rect x="120" y="60" width="80" height="160" rx="6" fill="#e8a838"/>
+      <rect x="128" y="70" width="64" height="140" rx="4" fill="#f0bc60"/>
+      <line x1="145" y1="95" x2="178" y2="95" stroke="#1a1f36" stroke-width="3" stroke-linecap="round"/>
+      <line x1="145" y1="110" x2="174" y2="110" stroke="rgba(26,31,54,.4)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="145" y1="123" x2="176" y2="123" stroke="rgba(26,31,54,.4)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="145" y1="136" x2="168" y2="136" stroke="rgba(26,31,54,.4)" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Libro pequeño derecho -->
+      <rect x="210" y="100" width="70" height="120" rx="6" fill="#1a1f36"/>
+      <rect x="218" y="110" width="54" height="100" rx="4" fill="#252b45"/>
+      <line x1="232" y1="130" x2="260" y2="130" stroke="#e8a838" stroke-width="3" stroke-linecap="round"/>
+      <line x1="232" y1="144" x2="258" y2="144" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="232" y1="157" x2="255" y2="157" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Sombra / estante -->
+      <rect x="20" y="218" width="280" height="8" rx="4" fill="rgba(45,53,97,.15)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ─── Stats ─────────────────────────────────────────── -->
+<div class="row g-4 mb-5">
+  <div class="col-sm-6 col-lg-3">
+    <div class="stat-card bg-grad-1 shadow">
+      <div class="stat-num">{{ total_libros }}</div>
+      <div class="stat-label"><i class="bi bi-book me-1"></i>Títulos registrados</div>
+      <i class="bi bi-book stat-icon"></i>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="stat-card bg-grad-2 shadow">
+      <div class="stat-num">{{ total_ejemplares }}</div>
+      <div class="stat-label"><i class="bi bi-layers me-1"></i>Total ejemplares</div>
+      <i class="bi bi-layers stat-icon"></i>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <a href="{% url 'agregar_libro' %}" class="text-decoration-none">
+      <div class="stat-card shadow" style="background:linear-gradient(135deg,#2a7f62,#3dba90);">
+        <div class="stat-num"><i class="bi bi-plus-lg fs-2"></i></div>
+        <div class="stat-label">Agregar nuevo libro</div>
+        <i class="bi bi-plus-circle stat-icon"></i>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <a href="{% url 'lista_libros' %}" class="text-decoration-none">
+      <div class="stat-card shadow" style="background:linear-gradient(135deg,#6a3d9a,#9b5de5);">
+        <div class="stat-num"><i class="bi bi-search fs-2"></i></div>
+        <div class="stat-label">Buscar en catálogo</div>
+        <i class="bi bi-search stat-icon"></i>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ─── Últimos libros ───────────────────────────────── -->
+{% if ultimos_libros %}
+<div class="card shadow-sm">
+  <div class="card-header">
+    <i class="bi bi-clock-history"></i> Últimos libros agregados
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Categoría</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for libro in ultimos_libros %}
+          <tr>
+            <td class="text-muted small">{{ libro.id }}</td>
+            <td class="fw-semibold">{{ libro.titulo }}</td>
+            <td>{{ libro.autor }}</td>
+            <td><span class="badge-cat">{{ libro.get_categoria_display }}</span></td>
+            <td><span class="badge bg-secondary">{{ libro.cantidad }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card-footer bg-transparent text-end">
+    <a href="{% url 'lista_libros' %}" class="btn btn-sm btn-outline-primary">
+      Ver todos <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+  <i class="bi bi-info-circle me-2"></i>
+  Aún no hay libros registrados.
+  <a href="{% url 'agregar_libro' %}">¡Agrega el primero!</a>
+</div>
+{% endif %}
+{% endblock %}

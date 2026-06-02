@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo de libros — BibliotecaWeb{% endblock %}
+
+{% block content %}
+
+<!-- ─── Encabezado ─────────────────────────────────── -->
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+  <h2 class="fw-bold mb-0" style="font-family:'Playfair Display',serif; color:#1a1f36;">
+    <i class="bi bi-collection me-2" style="color:#e8a838;"></i>Catálogo de libros
+  </h2>
+  <a href="{% url 'agregar_libro' %}" class="btn btn-primary">
+    <i class="bi bi-plus-circle me-1"></i>Agregar libro
+  </a>
+</div>
+
+<!-- ─── Barra de búsqueda ─────────────────────────── -->
+<div class="card mb-4 shadow-sm">
+  <div class="card-body py-3">
+    <form method="GET" action="{% url 'lista_libros' %}" class="search-box">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="bi bi-search text-muted"></i>
+        </span>
+        <input
+          type="text"
+          name="q"
+          class="form-control border-start-0 ps-0"
+          placeholder="Buscar por título o autor…"
+          value="{{ query }}"
+          autofocus
+        />
+        {% if query %}
+        <a href="{% url 'lista_libros' %}" class="btn btn-outline-secondary" title="Limpiar búsqueda">
+          <i class="bi bi-x-lg"></i>
+        </a>
+        {% endif %}
+        <button type="submit" class="btn btn-primary px-4">Buscar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── Resultado de búsqueda ─────────────────────── -->
+{% if query %}
+<p class="text-muted small mb-3">
+  <i class="bi bi-funnel me-1"></i>
+  Resultados para <strong>"{{ query }}"</strong>: {{ libros.count }} libro(s) encontrado(s).
+  <a href="{% url 'lista_libros' %}">Mostrar todos</a>
+</p>
+{% endif %}
+
+<!-- ─── Tabla de libros ────────────────────────────── -->
+{% if libros %}
+<div class="card shadow-sm">
+  <div class="card-header">
+    <i class="bi bi-table"></i>
+    Libros registrados
+    <span class="badge bg-warning text-dark ms-2">{{ libros.count }}</span>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th style="width:50px">#</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Categoría</th>
+            <th class="text-center" style="width:100px">Cantidad</th>
+            <th class="text-center" style="width:140px">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for libro in libros %}
+          <tr>
+            <td class="text-muted small">{{ libro.id }}</td>
+            <td>
+              <span class="fw-semibold">{{ libro.titulo }}</span>
+            </td>
+            <td>{{ libro.autor }}</td>
+            <td>
+              <span class="badge-cat">{{ libro.get_categoria_display }}</span>
+            </td>
+            <td class="text-center">
+              <span class="badge {% if libro.cantidad == 0 %}bg-danger{% elif libro.cantidad <= 2 %}bg-warning text-dark{% else %}bg-success{% endif %} rounded-pill px-3">
+                {{ libro.cantidad }}
+              </span>
+            </td>
+            <td class="text-center">
+              <a href="{% url 'editar_libro' libro.pk %}"
+                 class="btn btn-sm btn-warning me-1"
+                 title="Editar">
+                <i class="bi bi-pencil-fill"></i>
+              </a>
+              <a href="{% url 'eliminar_libro' libro.pk %}"
+                 class="btn btn-sm btn-danger"
+                 title="Eliminar">
+                <i class="bi bi-trash-fill"></i>
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card-footer bg-transparent text-muted small">
+    Total: {{ libros.count }} libro(s)
+  </div>
+</div>
+
+{% else %}
+<!-- Sin resultados -->
+<div class="text-center py-5">
+  <i class="bi bi-search display-1 text-muted opacity-50"></i>
+  <h4 class="mt-3 text-muted">
+    {% if query %}
+      No se encontraron libros con "{{ query }}"
+    {% else %}
+      No hay libros registrados
+    {% endif %}
+  </h4>
+  <p class="text-muted">
+    {% if query %}
+      Intenta con otro término o
+      <a href="{% url 'lista_libros' %}">ver todos los libros</a>.
+    {% else %}
+      <a href="{% url 'agregar_libro' %}" class="btn btn-primary mt-2">
+        <i class="bi bi-plus-circle me-1"></i>Agregar el primer libro
+      </a>
+    {% endif %}
+  </p>
+</div>
+{% endif %}
+
+{% endblock %}
