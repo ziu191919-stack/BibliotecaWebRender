@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
-# ─────────────────────────────────────────────────────────
-# build.sh — Script de despliegue para Render.com
-# Render lo ejecuta automáticamente en cada deploy.
-# ─────────────────────────────────────────────────────────
-set -o errexit   # abortar si cualquier comando falla
+set -o errexit
 
 echo ">>> Instalando dependencias..."
 pip install -r requirements.txt
 
-echo ">>> Recopilando archivos estáticos..."
-python manage.py collectstatic --no-input
+echo ">>> Creando migraciones si faltan..."
+python manage.py makemigrations libros --noinput
 
 echo ">>> Aplicando migraciones..."
-python manage.py migrate
+python manage.py migrate --noinput
 
-echo ">>> Build completado ✅"
+echo ">>> Recopilando archivos estáticos..."
+python manage.py collectstatic --noinput
+
+echo ">>> Build completado"
